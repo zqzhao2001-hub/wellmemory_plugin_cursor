@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>WellMemory · Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">W</div>
+        <div>
+          <div class="title">WellMemory</div>
+          <div class="subtitle">本地知识池</div>
+        </div>
+      </div>
+
+      <div class="filters">
+        <input id="search" type="search" placeholder="搜索标题 / 内容 / URL…" />
+        <div class="section-title">来源</div>
+        <div class="chip-group" id="sourceChips">
+          <button class="chip active" data-value="">全部</button>
+          <button class="chip" data-value="chatgpt">ChatGPT</button>
+          <button class="chip" data-value="claude">Claude</button>
+          <button class="chip" data-value="gemini">Gemini</button>
+          <button class="chip" data-value="youtube">YouTube</button>
+          <button class="chip" data-value="bilibili">bilibili</button>
+          <button class="chip" data-value="xiaohongshu">小红书</button>
+          <button class="chip" data-value="web">网页</button>
+        </div>
+        <div class="section-title">类型</div>
+        <div class="chip-group" id="typeChips">
+          <button class="chip active" data-value="">全部</button>
+          <button class="chip" data-value="ai-chat">AI 对话</button>
+          <button class="chip" data-value="video">视频</button>
+          <button class="chip" data-value="transcript">文稿</button>
+          <button class="chip" data-value="note">笔记</button>
+          <button class="chip" data-value="page">网页</button>
+        </div>
+      </div>
+
+      <div class="footer">
+        <button id="openSettings" class="ghost">设置</button>
+        <button id="exportJson" class="ghost">导出 JSON</button>
+        <button id="exportMd" class="ghost">导出 Markdown</button>
+        <button id="clearAll" class="danger">清空全部</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="countTitle">全部记录</h1>
+          <div class="muted" id="countSub">0 条</div>
+        </div>
+      </header>
+
+      <section class="layout">
+        <div class="list" id="list"></div>
+        <div class="detail" id="detail">
+          <div class="empty-state">
+            <div>选择左侧条目查看详情</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="settingsModal" class="modal" hidden>
+      <div class="modal-card">
+        <div class="modal-head">
+          <div class="modal-title">设置</div>
+          <button class="icon-btn" id="settingsClose">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="set-section">
+            <div class="set-title">启用的来源</div>
+            <div class="set-grid" id="sourceSwitches"></div>
+          </div>
+
+          <div class="set-section">
+            <div class="set-title">视频字幕（默认关闭，平台 ToS 通常禁止）</div>
+            <label class="switch"><input type="checkbox" id="ytTranscript"/><span>抓取 YouTube 字幕</span></label>
+            <label class="switch"><input type="checkbox" id="biliSubtitle"/><span>抓取 bilibili 字幕</span></label>
+          </div>
+
+          <div class="set-section">
+            <div class="set-title">防误触与节流</div>
+            <label class="row"><span>同 URL 去重窗口（秒）</span><input type="number" id="dedupWindow" min="0" max="3600"/></label>
+            <label class="row"><span>AI 平台抓取最小间隔（秒）</span><input type="number" id="minInterval" min="0" max="600"/></label>
+          </div>
+
+          <div class="set-section">
+            <div class="set-title">隐私</div>
+            <label class="switch"><input type="checkbox" id="redactSecrets"/><span>入库前自动遮蔽邮箱 / 手机号 / Token</span></label>
+          </div>
+
+          <div class="set-section">
+            <div class="set-title">第三方文稿提取工具（点详情页按钮跳转，不调用其 API）</div>
+            <div class="set-grid" id="transcriberSwitches"></div>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button id="settingsReset" class="ghost">恢复默认</button>
+          <button id="settingsSave" class="primary">保存</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="dashboard.js" type="module"></script>
+  </body>
+</html>
+

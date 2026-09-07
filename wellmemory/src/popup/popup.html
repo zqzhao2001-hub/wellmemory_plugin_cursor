@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>WellMemory</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="header">
+      <div class="brand">
+        <div class="logo">W</div>
+        <div>
+          <div class="title">WellMemory</div>
+          <div class="subtitle" id="currentHost">—</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="openDashboard" title="打开 Dashboard">⤴</button>
+    </div>
+
+    <div class="tag-row">
+      <span class="tag" id="sourceTag">web</span>
+      <span class="tag muted" id="typeTag">page</span>
+    </div>
+
+    <button class="primary" id="captureBtn">
+      <span id="captureLabel">抓取此页</span>
+    </button>
+
+    <div id="transcribeRow" class="popup-trans" hidden>
+      <div class="popup-trans-title">提取文稿</div>
+      <div id="transcribeBtns" class="popup-trans-btns"></div>
+    </div>
+
+    <div class="recent-header">
+      <div class="recent-title">最近记录</div>
+      <a href="#" id="viewAll">查看全部 ›</a>
+    </div>
+    <div id="recentList" class="recent-list">
+      <div class="empty">还没有记录，先抓取一页试试。</div>
+    </div>
+
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
